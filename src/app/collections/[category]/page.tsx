@@ -1,21 +1,46 @@
 import * as React from "react";
 import { getProductsByCategory, mockProducts } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
-import { notFound } from "next/navigation";
+
+import { CategoryFilters } from "@/components/category-filters";
 
 interface CategoryPageProps {
   params: Promise<{
     category: string;
-  }>
+  }>;
+  searchParams: Promise<{
+    sort?: string;
+  }>;
 }
-
-export default async function CategoryPage({ params }: CategoryPageProps) {
+export default async function CategoryPage({ params, searchParams }: CategoryPageProps) {
   const { category } = await params;
+  const { sort } = await searchParams || { sort: "featured" };
   
   // Validate category, if it's not a known category or 'all', check if any products exist
   const products = category === 'all' 
-    ? mockProducts 
-    : getProductsByCategory(category as Parameters<typeof getProductsByCategory>[0]);
+    ? [...mockProducts] 
+    : [...getProductsByCategory(category as Parameters<typeof getProductsByCategory>[0])];
+
+  if (sort === "price-asc") {
+    products.sort((a, b) => a.price - b.price);
+  } else if (sort === "price-desc") {
+    products.sort((a, b) => b.price - a.price);
+  } else if (sort === "latest") {
+    products.sort((a, b) => {
+      if (a.isNewArrival && !b.isNewArrival) return -1;
+      if (!a.isNewArrival && b.isNewArrival) return 1;
+      return 0;
+    });
+  } else {
+    // Featured - Explicitly restore original mockProducts order based on id
+    // Since getProductsByCategory returns a filtered slice of mockProducts in original order, 
+    // simply relying on the new array spread `[...getProductsByCategory(...)]` above is actually sufficient 
+    // because Next.js re-runs this component on searchParam change. 
+    // The issue reported by user might be a caching or mental model issue. Let's explicitly sort by ID just in case
+    // to guarantee consistent "Featured" ordering if the mockProducts array was mutated elsewhere (it shouldn't be).
+    const originalOrder = mockProducts.map(p => p.id);
+    products.sort((a, b) => originalOrder.indexOf(a.id) - originalOrder.indexOf(b.id));
+  }
 
   if (!products || products.length === 0) {
     // If no products found for a weird URL, just render empty state rather than 404 for now
@@ -36,15 +61,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </p>
         </div>
         
-        {/* Simple filter/sort placeholder for visual completeness */}
-        <div className="mt-6 md:mt-0 flex gap-4">
-          <select className="border-border bg-background text-sm rounded-md px-3 py-2 uppercase tracking-widest font-bold">
-            <option>Featured</option>
-            <option>Latest Drops</option>
-            <option>Price: Low to High</option>
-            <option>Price: High to Low</option>
-          </select>
-        </div>
+        <CategoryFilters />
       </div>
 
       {products.length > 0 ? (
@@ -56,7 +73,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       ) : (
         <div className="flex flex-col items-center justify-center py-24 text-center">
           <h2 className="text-2xl font-bold uppercase tracking-tight mb-2">No items found</h2>
-          <p className="text-muted-foreground">We couldn't find any products in this category.</p>
+          <p className="text-muted-foreground">We couldn&apos;t find any products in this category.</p>
         </div>
       )}
     </div>

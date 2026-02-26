@@ -79,6 +79,7 @@ export function CartSidebar() {
                     <li key={item.id} className="flex flex-col gap-4 sm:flex-row sm:items-center">
                       <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md bg-muted border border-border">
                         {item.image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
                           <img src={item.image} alt={item.name} className="h-full w-full object-cover object-center" />
                         ) : (
                           <div className="h-full w-full flex items-center justify-center text-xs font-bold uppercase tracking-widest text-muted-foreground">

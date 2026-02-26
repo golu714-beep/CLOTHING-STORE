@@ -90,6 +90,7 @@ export default function ProductDetailPage({
             animate={{ opacity: 1, y: 0 }}
             className="aspect-[4/5] md:aspect-[3/4] w-full overflow-hidden rounded-2xl bg-muted border border-border sticky top-24"
           >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={product.images[0]}
               alt={product.name}

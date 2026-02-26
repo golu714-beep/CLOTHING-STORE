@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   CreditCard, 
@@ -13,34 +13,13 @@ import {
   ShieldCheck,
   MapPin,
   Lock,
-  ChevronDown
+  ChevronDown,
+  ShoppingBag
 } from "lucide-react";
 import { toast } from "sonner";
+import { useCartStore } from "@/store/useCartStore";
+import Link from "next/link";
 
-// Mock Data
-const orderSummary = [
-  {
-    id: 1,
-    name: "Oversized Graphic T-Shirt",
-    price: 1299,
-    quantity: 1,
-    image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&q=80",
-    size: "L",
-  },
-  {
-    id: 2,
-    name: "Cargo Parachute Pants",
-    price: 2499,
-    quantity: 1,
-    image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&q=80",
-    size: "M",
-  }
-];
-
-const subtotal = orderSummary.reduce((acc, item) => acc + item.price * item.quantity, 0);
-const shipping = 99;
-const taxes = Math.round(subtotal * 0.05); // 5% GST
-const total = subtotal + shipping + taxes;
 
 const paymentMethods = [
   { id: "card", title: "Credit / Debit Card", icon: CreditCard },
@@ -51,23 +30,95 @@ const paymentMethods = [
 ];
 
 export default function CheckoutPage() {
+  const [mounted, setMounted] = useState(false);
+  const { items, clearCart } = useCartStore();
   const [selectedPayment, setSelectedPayment] = useState("card");
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [orderId, setOrderId] = useState("");
+
+  // Form State
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    address: "",
+    city: "",
+    state: "",
+    pinCode: "",
+  });
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
+
+  const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const shipping = items.length > 0 ? 99 : 0;
+  const taxes = Math.round(subtotal * 0.05); // 5% GST
+  const total = subtotal + shipping + taxes;
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handlePlaceOrder = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!formData.firstName || !formData.lastName || !formData.email || !formData.address || !formData.city || !formData.state || !formData.pinCode) {
+      toast.error("Missing Information", {
+        description: "Please fill out all shipping details before placing the order.",
+      });
+      return;
+    }
+
+    if (items.length === 0) {
+      toast.error("Empty Cart", {
+        description: "Your cart is empty.",
+      });
+      return;
+    }
+
     setIsProcessing(true);
     
     // Simulate payment processing
     setTimeout(() => {
       setIsProcessing(false);
       setIsSuccess(true);
+      setOrderId(`GZ-${Math.floor(Math.random() * 1000000)}`);
+      clearCart();
       toast.success("Order placed successfully!", {
         description: "You will receive a confirmation email shortly.",
       });
     }, 2500);
   };
+
+  if (!mounted) {
+    return (
+      <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (items.length === 0 && !isSuccess) {
+    return (
+      <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
+        <div className="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center text-zinc-500 mb-6">
+          <ShoppingBag size={48} />
+        </div>
+        <h2 className="text-3xl font-bold text-white mb-4">Your checkout is empty</h2>
+        <p className="text-zinc-400 mb-8 max-w-md text-center">Looks like you haven&apos;t added anything to your cart yet. Browse our collection to find something you like.</p>
+        <Link 
+          href="/"
+          className="bg-white text-black px-8 py-4 rounded-full font-bold hover:bg-zinc-200 transition-colors"
+        >
+          Continue Shopping
+        </Link>
+      </div>
+    );
+  }
 
   if (isSuccess) {
     return (
@@ -88,7 +139,7 @@ export default function CheckoutPage() {
           
           <div className="space-y-2">
             <h2 className="text-3xl font-bold tracking-tight text-white">Order Confirmed</h2>
-            <p className="text-zinc-400">Order #GZ-{Math.floor(Math.random() * 1000000)}</p>
+            <p className="text-zinc-400">Order #{orderId}</p>
           </div>
           
           <div className="bg-white/5 p-4 rounded-xl text-left space-y-2 text-sm text-zinc-300">
@@ -141,36 +192,36 @@ export default function CheckoutPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm text-zinc-400 px-1">First Name</label>
-                  <input type="text" placeholder="John" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
+                  <input type="text" name="firstName" value={formData.firstName} onChange={handleInputChange} placeholder="John" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm text-zinc-400 px-1">Last Name</label>
-                  <input type="text" placeholder="Doe" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
+                  <input type="text" name="lastName" value={formData.lastName} onChange={handleInputChange} placeholder="Doe" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
                 </div>
               </div>
               
               <div className="space-y-2">
                 <label className="text-sm text-zinc-400 px-1">Email Address</label>
-                <input type="email" placeholder="john@example.com" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
+                <input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="john@example.com" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
               </div>
               
               <div className="space-y-2">
                 <label className="text-sm text-zinc-400 px-1">Street Address</label>
-                <input type="text" placeholder="123 Main St, Apt 4B" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
+                <input type="text" name="address" value={formData.address} onChange={handleInputChange} placeholder="123 Main St, Apt 4B" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
               </div>
               
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <div className="space-y-2 md:col-span-1">
                   <label className="text-sm text-zinc-400 px-1">City</label>
-                  <input type="text" placeholder="Mumbai" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
+                  <input type="text" name="city" value={formData.city} onChange={handleInputChange} placeholder="Mumbai" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
                 </div>
                 <div className="space-y-2 md:col-span-1">
                   <label className="text-sm text-zinc-400 px-1">State</label>
-                  <input type="text" placeholder="Maharashtra" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
+                  <input type="text" name="state" value={formData.state} onChange={handleInputChange} placeholder="Maharashtra" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
                 </div>
                 <div className="space-y-2 col-span-2 md:col-span-1">
                   <label className="text-sm text-zinc-400 px-1">PIN Code</label>
-                  <input type="text" placeholder="400001" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
+                  <input type="text" name="pinCode" value={formData.pinCode} onChange={handleInputChange} placeholder="400001" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-zinc-600" />
                 </div>
               </div>
             </form>
@@ -351,11 +402,11 @@ export default function CheckoutPage() {
               <h2 className="text-2xl font-bold text-white tracking-tight mb-6">Order Summary</h2>
               
               <div className="space-y-4 mb-6 max-h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
-                {orderSummary.map((item) => (
+                {items.map((item) => (
                   <div key={item.id} className="flex gap-4 group">
                     <div className="w-20 h-24 rounded-xl overflow-hidden bg-white/5 shrink-0 relative">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                      <img src={item.image || "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&q=80"} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                       <div className="absolute top-0 right-0 w-6 h-6 bg-black/60 backdrop-blur-md rounded-bl-xl text-xs flex items-center justify-center font-medium">
                         {item.quantity}
                       </div>
@@ -363,7 +414,7 @@ export default function CheckoutPage() {
                     <div className="flex-1 py-1 flex flex-col justify-between">
                       <div>
                         <h3 className="font-medium text-white line-clamp-2 leading-tight">{item.name}</h3>
-                        <p className="text-sm text-zinc-500 mt-1">Size: {item.size}</p>
+                        <p className="text-sm text-zinc-500 mt-1">Qty: {item.quantity}</p>
                       </div>
                       <p className="font-semibold text-white">₹{item.price.toLocaleString()}</p>
                     </div>

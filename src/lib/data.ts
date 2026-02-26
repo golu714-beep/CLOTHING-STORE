@@ -7,6 +7,7 @@ export interface Product {
   images: string[];
   sizes: string[];
   isNewArrival?: boolean;
+  badge?: string;
 }
 
 export const mockProducts: Product[] = [
@@ -88,7 +89,7 @@ export const mockProducts: Product[] = [
 
   // WOMENS (6 items)
   {
-    id: "p_03",
+    id: "p_w03",
     name: "Figure Graphic Wide Leg Boy Friend Jeans, School",
     description: "High-volume synthetic insulation in a distinctly cropped silhouette. Features a hidden hood, matte finish exterior, and oversized zipper pulls.",
     price: 4999,
@@ -98,7 +99,7 @@ export const mockProducts: Product[] = [
     images: ["https://i.pinimg.com/736x/ea/86/59/ea8659fcd85e6770cc5740b55e3cf32c.jpg"],
   },
   {
-    id: "p_04",
+    id: "p_w04",
     name: "Grey/Red Plaid Faded Wash Distressed Holes Vintage Punk Wide-leg Jeans",
     description: "Lightweight, voluminous parachute pants with a low-rise elasticated waist and drawcord toggles. The ultimate Y2K revival piece.",
     price: 4999,
@@ -107,7 +108,7 @@ export const mockProducts: Product[] = [
     images: ["https://i.pinimg.com/736x/18/6e/bb/186ebb379ba79f4c2f62694290eccedc.jpg"],
   },
   {
-    id: "p_15",
+    id: "p_w15",
     name: "Black Jeans",
     description: "Form-fitting ribbed knit top with an asymmetrical neckline and exposed overlock stitching.",
     price: 2499,
@@ -116,7 +117,7 @@ export const mockProducts: Product[] = [
     images: ["https://i.pinimg.com/736x/93/e1/03/93e103685146dd67858644b327e8bc6f.jpg"],
   },
   {
-    id: "p_16",
+    id: "p_w16",
     name: "Floral Embroidered Washed Wide Leg Jeans",
     description: "Cropped faux leather moto jacket with exaggerated lapels, metallic zip detailing, and a vintage wash.",
     price: 5499,
@@ -126,33 +127,41 @@ export const mockProducts: Product[] = [
     images: ["https://i.pinimg.com/736x/b0/5c/30/b05c303a8fe472a8c5677a16fef68836.jpg"],
   },
   {
-    id: "p_17",
-    name: "Low Rise Cargo Skirt",
+    id: "p_w17",
+    name: "Women's Fitted Patchwork T-Shirt",
     description: "Micro-mini cargo skirt in durable twill with dual side pockets and a distressed raw hem.",
     price: 2299,
     category: "womens",
     sizes: ["XS", "S", "M"],
-    images: ["https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?q=80&w=1000&auto=format&fit=crop"],
+    images: ["https://i.pinimg.com/736x/eb/36/7b/eb367b20aae60eaa80e313df4b62efd2.jpg"],
   },
   {
-    id: "p_18",
-    name: "Sheer Mesh Long Sleeve",
-    description: "Second-skin sheer mesh top with an abstract printed graphic. Ideal for layered outfits or worn alone.",
+    id: "p_w18",
+    name: "Motorcycle Style Long Sleeve Shirt Tops",
+    description: "Women's Trendy Comfortable Motorcycle Style Long Sleeve Shirt Tops",
     price: 1899,
     category: "womens",
     sizes: ["XS", "S", "M", "L"],
-    images: ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1000&auto=format&fit=crop"],
+    images: ["https://i.pinimg.com/736x/d6/9a/c6/d69ac699a17672a480e2c980faeb4be7.jpg"],
   },
   {
-    id: "p_19",
-    name: "Sheer Mesh Long Sleeve",
-    description: "Second-skin sheer mesh top with an abstract printed graphic. Ideal for layered outfits or worn alone.",
+    id: "p_w19",
+    name: "Spiderman Inspired Oversized Zipper Hoodie ",
+    description: "Women's Trendy Comfortable Motorcycle Style Long Sleeve Shirt Tops",
     price: 1899,
     category: "womens",
     sizes: ["XS", "S", "M", "L"],
-    images: ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1000&auto=format&fit=crop"],
+    images: ["https://i.pinimg.com/736x/d8/97/af/d897af4896f14ec5feffe5854550103b.jpg"],
   },
-
+  {
+    id: "p_w20",
+    name: "Oversized V-Neck T-Shirt",
+    description: "Women's Trendy Comfortable Motorcycle Style Long Sleeve Shirt Tops",
+    price: 1899,
+    category: "womens",
+    sizes: ["XS", "S", "M", "L"],
+    images: ["https://i.pinimg.com/736x/d1/65/90/d1659041caca277c5c0e3c977a3e47a4.jpg"],
+  },
 
   // TRENDING (6 items)
   {
@@ -176,31 +185,31 @@ export const mockProducts: Product[] = [
   },
   {
     id: "p_19",
-    name: "Spiderman Inspired Oversized Zipper Hoodie ",
+    name: "Aelfric Eden Motorcycle Jacket",
     description: "Vintage-style racing bomber jacket featuring embroidered patches, contrast piping, and snap-button closures. Boxy fit.",
     price: 6499,
     category: "trending",
     sizes: ["M", "L", "XL"],
     isNewArrival: true,
-    images: ["https://i.pinimg.com/736x/3a/1e/3a/3a1e3aff5cba78883ce52a5c4f6d8552.jpg"],
+    images: ["https://i.pinimg.com/736x/90/63/d6/9063d6ee8f81874154eb699a6e3b0fb8.jpg"],
   },
   {
     id: "p_20",
-    name: "Utility Chest Rig",
-    description: "Streetwear essential chest rig constructed from Cordura nylon. Features multiple zipped compartments and adjustable harness.",
+    name: "Y2K Print Hoodie For Men And Women",
+    description: "Y2K Gothic Print Hoodie For Men And Women - Dark Fashion Zip-Up Sweatshirt, Stylish & Casual Streetwear For All Seasons",
     price: 2499,
     category: "trending",
     sizes: ["OS"],
-    images: ["https://images.unsplash.com/photo-1599643478524-fb524ee59089?q=80&w=1000&auto=format&fit=crop"],
+    images: ["https://i.pinimg.com/736x/11/43/ff/1143ff9efa9258490eb770321d8d8318.jpg"],
   },
   {
     id: "p_21",
-    name: "Reflective Track Pants",
+    name: "Gothic Print Hoodie For Men And Women",
     description: "Nylon track pants featuring 3M reflective piping down the outseams and breathable mesh lining.",
     price: 3199,
     category: "trending",
     sizes: ["S", "M", "L", "XL"],
-    images: ["https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?q=80&w=1000&auto=format&fit=crop"],
+    images: ["https://i.pinimg.com/736x/a4/53/84/a45384f6b22f7ff98234396ab2ee7cb5.jpg"],
   },
   {
     id: "p_22",
@@ -209,7 +218,16 @@ export const mockProducts: Product[] = [
     price: 2799,
     category: "trending",
     sizes: ["S", "M", "L", "XL"],
-    images: ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1000&auto=format&fit=crop"],
+    images: ["https://i.pinimg.com/736x/08/45/1e/08451e48dcaf6743413c78960d871f80.jpg"],
+  },
+  {
+    id: "p_23_trending",
+    name: "Graphic Football Jersey",
+    description: "Oversized retro football jersey with custom sublimated graphics, a ribbed v-neck, and highly breathable moisture-wicking fabric.",
+    price: 2799,
+    category: "trending",
+    sizes: ["S", "M", "L", "XL"],
+    images: ["https://i.pinimg.com/736x/a8/02/d9/a802d915b430973adaf43de2079d9398.jpg"],
   },
 
   // ACCESSORIES (6 items)
@@ -269,121 +287,18 @@ export const mockProducts: Product[] = [
     images: ["https://images.unsplash.com/photo-1599643478524-fb524ee59089?q=80&w=1000&auto=format&fit=crop"],
   },
 
-  // LOOKS (12 items)
-  {
-    id: "p_l01",
-    name: "Cyberpunk Nomad Setup",
-    description: "A complete futuristic technical ensemble featuring our Utility Cargo Pants layered with the Technical Vest and Distressed Denim Jacket. Accessorized with wrap-around shades for a dystopian aesthetic.",
-    price: 13997,
-    category: "looks",
-    sizes: ["S", "M", "L", "XL"],
-    isNewArrival: true,
-    images: ["https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l02",
-    name: "Nightrider Monocolor",
-    description: "An all-black silhouette combining the Boxy Fit Heavy Hoodie with Wide Leg Parachute Pants. Completed with chunky hardware and a balaclava for a sleek, incognito profile.",
-    price: 8698,
-    category: "looks",
-    sizes: ["S", "M", "L"],
-    images: ["https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l03",
-    name: "Y2K Revival Core",
-    description: "Channeling pure 2000s energy with the Asymmetric Ribbed Top paired with the Low Rise Cargo Skirt. Finished off with the Textured Bucket Hat and Wrap-Around Sunglasses.",
-    price: 6896,
-    category: "looks",
-    sizes: ["XS", "S", "M"],
-    isNewArrival: true,
-    images: ["https://images.unsplash.com/photo-1599643478524-fb524ee59089?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l04",
-    name: "Elevated Grunge",
-    description: "Layered perfection. The Distressed Knit Sweater over the Oversized Acid Wash Tee, paired with Baggy Skate Jeans. A masterclass in relaxed proportion playing.",
-    price: 9197,
-    category: "looks",
-    sizes: ["S", "M", "L", "XL"],
-    images: ["https://images.unsplash.com/photo-1614769062325-2c8c105ab1c5?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l05",
-    name: "Neon Afterhours",
-    description: "Stand out when the lights go down. The Neon Nights Graphic Hoodie styled with Reflective Track Pants. High visibility streetwear designed specifically for nightlife.",
-    price: 7198,
-    category: "looks",
-    sizes: ["S", "M", "L", "XL"],
-    images: ["https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l06",
-    name: "Heavy Duty Moto",
-    description: "The statement Faux Leather Moto Jacket takes center stage over a Sheer Mesh Long Sleeve top, contrasted with baggy Utility Cargo Pants.",
-    price: 10897,
-    category: "looks",
-    sizes: ["S", "M", "L"],
-    isNewArrival: true,
-    images: ["https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l07",
-    name: "Vintage Track Star",
-    description: "Bridging the gap between athletic wear and high fashion. The Racing Bomber Jacket coordinated with Baggy Skate Jeans for a relaxed yet intentional look.",
-    price: 10398,
-    category: "looks",
-    sizes: ["M", "L", "XL"],
-    images: ["https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l08",
-    name: "Tactical Streetwear",
-    description: "Function meets form. Core basics elevated by the Utility Chest Rig and Tactical Crossbody Bag, worn over the Oversized Acid Wash Tee and Cargo pants.",
-    price: 9896,
-    category: "looks",
-    sizes: ["S", "M", "L"],
-    images: ["https://images.unsplash.com/photo-1614769062325-2c8c105ab1c5?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l09",
-    name: "Volume Contrast",
-    description: "A silhouette defined by contrasting proportions. The Cropped Puffer Jacket providing extreme top volume, balanced by the flowing Wide Leg Parachute Pants.",
-    price: 7898,
-    category: "looks",
-    sizes: ["XS", "S", "M"],
-    isNewArrival: true,
-    images: ["https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l10",
-    name: "Retro Hooligan",
-    description: "The Graphic Football Jersey paired casually with light wash, heavily distressed Baggy Skate Jeans. A relaxed nod to retro football subcultures.",
-    price: 6698,
-    category: "looks",
-    sizes: ["S", "M", "L", "XL"],
-    images: ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l11",
-    name: "Winter Stealth",
-    description: "Ultimate cold-weather stealth styling. Oversized black hoodie layered beneath the Cropped Puffer, paired with technical parachute pants and a balaclava.",
-    price: 12398,
-    category: "looks",
-    sizes: ["S", "M", "L"],
-    images: ["https://images.unsplash.com/photo-1576871337622-98d48d1cf531?q=80&w=1000&auto=format&fit=crop"],
-  },
-  {
-    id: "p_l12",
-    name: "Avant-Garde Mesh",
-    description: "Pushing boundaries with the Sheer Mesh Long Sleeve under a structured blazer (unreleased) and the Low Rise Cargo Skirt. Finished with the Studded Leather Belt.",
-    price: 8896,
-    category: "looks",
-    sizes: ["XS", "S", "M", "L"],
-    isNewArrival: true,
-    images: ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1000&auto=format&fit=crop"],
-  }
 ];
+
+// LOOKS: Combine all items from Mens, Womens, and Trending
+const lookItems: Product[] = mockProducts
+  .filter((p) => ["mens", "womens", "trending"].includes(p.category))
+  .map((p) => ({
+    ...p,
+    id: `${p.id}_look`,
+    category: "looks",
+  }));
+
+mockProducts.push(...lookItems);
 
 export function getProductsByCategory(category: Product["category"]): Product[] {
   return mockProducts.filter((product) => product.category === category);

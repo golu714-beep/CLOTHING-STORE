@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ShoppingBag, Menu, X } from "lucide-react";
+import { ShoppingBag, Menu, X, Settings } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import { useCartStore } from "@/store/useCartStore";
 
@@ -66,7 +66,14 @@ export function MegaMenu() {
 
         {/* Right Actions */}
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <ThemeToggle />          
+          <ThemeToggle />
+          <Link 
+            href="/settings"
+            className="relative inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-9 w-9"
+          >
+            <Settings className="h-5 w-5" />
+            <span className="sr-only">Settings</span>
+          </Link>
           <button 
             onClick={toggleCart}
             className="relative inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-9 w-9"
