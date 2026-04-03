@@ -14,13 +14,13 @@ export const mockProducts: Product[] = [
   // MENS (6 items)
   {
     id: "p_01",
-    name: "TRIBAL HOODIE",
-    description: "Heavyweight 280gsm cotton t-shirt featuring a custom acid wash finish and dropped shoulders for the signature oversized drape. Designed to fade beautifully over time.",
+    name: "TRIBAL ARCHIVE HOODIE",
+    description: "Oversized 450gsm heavyweight cotton featuring a custom acid wash finish and dropped shoulders for an architectural drape. The ultimate street staple.",
     price: 3999,
     category: "mens",
     sizes: ["S", "M", "L", "XL"],
     isNewArrival: true,
-    images: ["https://i.pinimg.com/736x/94/d3/14/94d31436dfc73fcf93058089f69ffd96.jpg"],
+    images: ["/images/landing/farmanoo.jpg"],
   },
   {
     id: "p_02",
@@ -90,13 +90,13 @@ export const mockProducts: Product[] = [
   // WOMENS (6 items)
   {
     id: "p_w03",
-    name: "Figure Graphic Wide Leg Boy Friend Jeans, School",
-    description: "High-volume synthetic insulation in a distinctly cropped silhouette. Features a hidden hood, matte finish exterior, and oversized zipper pulls.",
+    name: "FIGURE WIDE-LEG DENIM",
+    description: "High-contrast architectural jeans with a distinctly wide-leg silhouette. Reimagined street proportions for the modern urban landscape.",
     price: 4999,
     category: "womens",
     sizes: ["XS", "S", "M", "L"],
     isNewArrival: true,
-    images: ["https://i.pinimg.com/736x/ea/86/59/ea8659fcd85e6770cc5740b55e3cf32c.jpg"],
+    images: ["/images/landing/vivisu-toglasu.jpg"],
   },
   {
     id: "p_w04",
@@ -185,13 +185,13 @@ export const mockProducts: Product[] = [
   },
   {
     id: "p_19",
-    name: "Aelfric Eden Motorcycle Jacket",
-    description: "Vintage-style racing bomber jacket featuring embroidered patches, contrast piping, and snap-button closures. Boxy fit.",
+    name: "MOTOR RACING BOMBER",
+    description: "Vintage-style racing bomber featuring custom embroidered patches and a boxy, retro-futuristic fit. A high-speed street essential.",
     price: 6499,
     category: "trending",
     sizes: ["M", "L", "XL"],
     isNewArrival: true,
-    images: ["https://i.pinimg.com/736x/90/63/d6/9063d6ee8f81874154eb699a6e3b0fb8.jpg"],
+    images: ["/images/landing/motor-jacket.jpg"],
   },
   {
     id: "p_20",

@@ -22,7 +22,7 @@ export function MegaMenu() {
 
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="absolute top-0 left-0 right-0 z-50 w-full border-none bg-transparent">
       <div className="container flex h-16 max-w-7xl items-center mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Mobile Menu Toggle */}
@@ -67,13 +67,6 @@ export function MegaMenu() {
         {/* Right Actions */}
         <div className="flex flex-1 items-center justify-end space-x-4">
           <ThemeToggle />
-          <Link 
-            href="/settings"
-            className="relative inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-9 w-9"
-          >
-            <Settings className="h-5 w-5" />
-            <span className="sr-only">Settings</span>
-          </Link>
           <button 
             onClick={toggleCart}
             className="relative inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-9 w-9"
